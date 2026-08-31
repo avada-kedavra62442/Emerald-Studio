@@ -12,10 +12,8 @@ const PORT = process.env.PORT || 5000;
 
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "http://127.0.0.1:5173"
-    ]
+    origin: true,
+    credentials: true
   })
 );
 
@@ -34,9 +32,13 @@ app.get("/api/health", (req, res) => {
 
 app.use("/api/ai", aiRoutes);
 
-app.listen(PORT, () => {
-  console.log("");
-  console.log("🟢 Emerald Studio server running");
-  console.log(`http://localhost:${PORT}`);
-  console.log("");
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log("");
+    console.log("🟢 Emerald Studio server running");
+    console.log(`http://localhost:${PORT}`);
+    console.log("");
+  });
+}
+
+export default app;     
